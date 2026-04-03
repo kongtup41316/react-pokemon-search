@@ -9,6 +9,7 @@ export default function SearchSection() {
     const [userInput, setUserInput] = useState("");
     const [pokemonData, setPokemonData] = useState(null);
     const [pokemonImage, setPokemonImage] = useState(null);
+    const [isVisible, setIsVisible] = useState(false);
 
     const fetchPokemonData = async(input) => {
         try{
@@ -33,13 +34,13 @@ export default function SearchSection() {
                     placeholder="Search Pokemon.. (ex.Pikachu)" 
                     className="bg-white dark:bg-white dark:text-black w-75 dark:placeholder:text-gray-500"
                 />
-                <Button 
-                    onClick={() => fetchPokemonData(userInput)}
+                <Button
+                    onClick={() => {fetchPokemonData(userInput); setIsVisible(true);}}
                     className="cursor-pointer bg-orange-400 dark:bg-orange-400 dark:text-white hover:bg-orange-500 dark:hover:bg-orange-500 transition-bg duration-200">
-                    search
+                    Search
                 </Button>
             </div>
-            <OutputSection pokemonPhoto={pokemonImage} pokemonName={pokemonData} />
+            {isVisible && <OutputSection />}
         </div>
     )
 }
